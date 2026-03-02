@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Петров Игорь · инженер-конструктор · резюме</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/satoshi@latest/css/satoshi.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.8/css/space-grotesk.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f2f0ea;
+            --text: #1f1c1a;
+            --soft-dark: #2e2b28;
+            --accent: #9e6b5e;
+            --card-bg: #ffffffd9;
+            --border-light: rgba(0,0,0,0.05);
+            --space: clamp(1.5rem, 5vw, 4rem);
+            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Satoshi', system-ui, sans-serif;
+            font-weight: 350;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.01em;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', 'Satoshi', sans-serif;
+            font-weight: 520;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        h1 {
+            font-size: clamp(2.8rem, 10vw, 5.2rem);
+            font-weight: 550;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            border-bottom: 2px solid var(--soft-dark);
+            padding-bottom: 0.2rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        p, li { font-size: 1.2rem; max-width: 70ch; }
+        a {
+            color: currentColor;
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+        a:hover { border-bottom-color: var(--accent); }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.2rem 5vw;
+        }
+        /* ГЕРОЙ С КРУПНЫМ КРУГЛЫМ ФОТО БЕЗ РАМКИ */
+        .hero {
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(145deg, #e3dfd7, var(--bg) 70%);
+            padding: 3rem 0 2rem;
+            margin-bottom: 1rem;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        /* КРУПНОЕ КРУГЛОЕ ФОТО 240x240 БЕЗ РАМКИ */
+        .hero-photo {
+            flex: 0 0 240px;
+            width: 240px;
+            height: 240px;
+            background: #9b8c7f;  /* сплошная заливка по умолчанию */
+            border-radius: 0%;    /* идеальный круг */
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 14px 22px -8px rgba(0,0,0,0.2);
+            border: none;          /* рамка полностью убрана */
+        }
+        .hero-content {
+            flex: 1 1 300px;
+        }
+        .hero p {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin: 0.5rem 0 1.2rem;
+            opacity: 0.9;
+        }
+        .contact-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem 2.5rem;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(4px);
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .contact-badge span { font-size: 1.1rem; display: flex; align-items: center; gap: 6px; }
+        /* карточки проектов */
+        .grid-projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+        }
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 20px -8px rgba(0,0,0,0.08);
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 22px 30px -14px rgba(0,0,0,0.12);
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+            margin: 1rem 0 0.6rem;
+        }
+        .tag {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.9rem;
+            background: var(--soft-dark);
+            color: var(--bg);
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .project-card h3 { font-size: 1.7rem; margin-bottom: 0.2rem; }
+        .project-card p { font-size: 1rem; opacity: 0.8; }
+        /* СПЛОШНЫЕ ЗАЛИВКИ ДЛЯ ПЛЕЙСХОЛДЕРОВ */
+        .img-placeholder {
+            background: #cdc6bc;
+            border-radius: 1.2rem;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3a332d;
+            margin: 0.8rem 0;
+            font-size: 1rem;
+            font-weight: 400;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        /* инженерный кластер */
+        .service-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: var(--soft-dark);
+            color: var(--bg);
+            padding: 3rem 2.5rem;
+            border-radius: 2.8rem;
+            margin: 4rem 0;
+        }
+        .service-item { flex: 1 1 200px; }
+        .service-item h4 { font-size: 1.8rem; font-weight: 540; margin-bottom: 0.5rem; }
+        .service-item li { font-size: 1.1rem; margin-bottom: 0.3rem; opacity: 0.85; list-style: none; }
+        /* адаптив */
+        @media (max-width: 640px) {
+            .hero-grid { flex-direction: column; align-items: flex-start; }
+            .hero-photo { width: 180px; height: 180px; } /* на мобильных чуть меньше */
+            .contact-badge { flex-direction: column; gap: 0.8rem; border-radius: 40px; }
+        }
+        .marquee-ticker {
+            background: var(--text);
+            color: var(--bg);
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin: 3rem 0;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: ticker 20s infinite linear;
+            padding-left: 100%;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2rem 2.5rem;
+            border: 1px solid var(--border-light);
+            margin: 2rem 0 3rem;
+        }
+        .contact-item { font-size: 1.3rem; }
+        .contact-item .small { font-size: 0.85rem; opacity: 0.5; display: block; }
+        footer {
+            border-top: 1px solid var(--soft-dark);
+            margin-top: 4rem;
+            padding: 2rem 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- ГЕРОЙ С КРУПНЫМ КРУГЛЫМ ФОТО БЕЗ РАМКИ -->
+    <div class="hero">
+        <div class="container hero-grid">
+            <!-- КРУПНОЕ КРУГЛОЕ ФОТО 240px БЕЗ РАМКИ -->
+            <!-- Фото активно, ссылка прямая. При отсутствии фото будет серая заливка -->
+            <div class="hero-photo" style="background-image: url('https://sun9-69.userapi.com/s/v1/ig2/zhf7eG9e_wrPUYfZ3SjLjNrkuz3l95qItwVsazde8efQ0K6OPxs3g8212Y0xLj3vKwualpjsEs4gFXq0MmKUrqbV.jpg?quality=95&as=32x44,48x67,72x100,108x150,160x222,240x333,360x500,480x666,540x750,640x888,720x1000,922x1280&from=bu&cs=922x0'); background-size: cover; background-position: center;" title="фото Игоря Петрова"></div>
+            
+            <div class="hero-content">
+                <h1>Петров Игорь</h1>
+                <p>инженер-конструктор · проектирование промышленного оборудования</p>
+                <!-- контактные данные сверху -->
+                <div class="contact-badge">
+                    <span>📞 +7 (996) 135-7692</span>
+                    <span>✉️ igorpetroff1994@gmail.com</span>
+                    <span>📱 @igorpetrov94</span>
+                    <span>📍 Тверь / командировки</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- образование + текущее место работы -->
+        <section>
+            <h2>образование / текущая позиция</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: rgba(255,255,255,0.6); border-radius: 2.5rem; padding: 2rem; margin-top: 1rem;">
+                <div style="flex: 1 1 250px;">
+                    <p style="font-size: 1.4rem; font-weight: 450;">Тверской государственный технический университет (ТвГТУ)</p>
+                    <p>Инженер по специальности «Природообустройство и водопользование», 2016</p>
+                </div>
+                <div style="flex: 1 1 250px;">
+                    <p style="font-size: 1.4rem; font-weight: 450;">РестоАрт</p>
+                    <p>Проектирование и производство современного профессионального кухонного оборудования. Инженер-конструктор (с 2025).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ИНЖЕНЕРНЫЕ КОМПЕТЕНЦИИ - карточки с ОДНОТОННЫМИ заливками -->
+        <section>
+            <h2>инженерные проекты</h2>
+            <div class="grid-projects">
+                <!-- 1 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #b7aa9d;">⚙️ светильники «Шар»</div>
+                    <div class="project-tags"><span class="tag">наружное освещение</span><span class="tag">3D</span></div>
+                    <h3>Парковые светильники «Шар»</h3>
+                    <p>Разработка серии декоративных светильников для городской среды. 3D-модели, чертежи, подбор материалов.</p>
+                </div>
+                <!-- 2 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #c2b6aa;">🏙️ освещение набережной</div>
+                    <div class="project-tags"><span class="tag">архитектурное освещение</span><span class="tag">благоустройство</span></div>
+                    <h3>Освещение набережной</h3>
+                    <p>Проект освещения пешеходной зоны с использованием светильников шаровой формы. Авторский надзор.</p>
+                </div>
+                <!-- 3 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #aca094;">🌳 садово-парковые торшеры</div>
+                    <div class="project-tags"><span class="tag">малые формы</span><span class="tag">дизайн</span></div>
+                    <h3>Садово-парковые торшеры</h3>
+                    <p>Модельный ряд уличных светильников для скверов и бульваров. Конструкторская документация, спецификации.</p>
+                </div>
+                <!-- 4 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #d1c3b5;">🔧 кухонное оборудование</div>
+                    <div class="project-tags"><span class="tag">кухонное оборудование</span><span class="tag">SolidWorks</span></div>
+                    <h3>Технологические линии</h3>
+                    <p>Проектирование модулей для профессиональных кухонь (РестоАрт). Оптимизация себестоимости.</p>
+                </div>
+                <!-- 5 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #bcae9f;">📐 унификация узлов</div>
+                    <div class="project-tags"><span class="tag">ЕСКД</span><span class="tag">чертежи</span></div>
+                    <h3>Унификация узлов крепления</h3>
+                    <p>Разработка каталога стандартных узлов для опор освещения и фасадных конструкций.</p>
+                </div>
+                <!-- 6 -->
+                <div class="project-card">
+                    <div class="img-placeholder" style="background: #cfc3b6;">🏗️ авторский надзор</div>
+                    <div class="project-tags"><span class="tag">авторский надзор</span><span class="tag">монтаж</span></div>
+                    <h3>Площадка «Городской сад»</h3>
+                    <p>Курирование монтажа декоративных светильников, согласование решений на месте.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- кластер инженерных специализаций -->
+        <div class="service-cluster">
+            <div class="service-item">
+                <h4>⚙️ конструирование</h4>
+                <ul>
+                    <li>SolidWorks / 3D-модели</li>
+                    <li>ЕСКД, ГОСТ, чертежи</li>
+                    <li>прототипирование</li>
+                    <li>расчёт себестоимости</li>
+                </ul>
+            </div>
+            <div class="service-item">
+                <h4>💡 светотехника</h4>
+                <ul>
+                    <li>архитектурное освещение</li>
+                    <li>парковые светильники</li>
+                    <li>подбор оптики и IP</li>
+                    <li>3D-визуализация</li>
+                </ul>
+            </div>
+            <div class="service-item">
+                <h4>🏭 производство</h4>
+                <ul>
+                    <li>кухонное оборудование</li>
+                    <li>сопровождение заказов</li>
+                    <li>авторский надзор</li>
+                    <li>1С, спецификации</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- детали про РестоАрт -->
+        <section style="background: white; border-radius: 2rem; padding: 2rem; margin: 2rem 0;">
+            <h2>РестоАрт — профессиональное кухонное оборудование</h2>
+            <p style="margin-top: 1rem;">Проектирование модульных линий, нейтральных столов, ванн и стеллажей из нержавеющей стали. Разработка конструкторской документации, подбор комплектующих, оптимизация себестоимости.</p>
+        </section>
+
+        <!-- опыт работы -->
+        <section style="margin: 3rem 0;">
+            <h2>инженерный опыт</h2>
+            <div style="background: white; border-radius: 2rem; padding: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div><strong>апрель 2021 — настоящее время</strong> <br> РестоАрт / ранее МСК БООС ЛАЙТИНГ ГРУПП</div>
+                    <div>
+                        <p>Инженер-конструктор: 3D-моделирование (SolidWorks), разработка чертежей по ЕСКД, спецификации, авторский надзор, снижение себестоимости, замена материалов. Участие в испытаниях прототипов, согласование с производством.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <p><strong>Дополнительно:</strong> разработка проектов архитектурного освещения, благоустройство городской среды (светильники, опоры). Знание ГОСТов, чтение проектной документации, 1С.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- бегущая строка -->
+        <div class="marquee-ticker">
+            <div class="marquee-content">✹ SolidWorks ✹ ЕСКД ✹ архитектурное освещение ✹ парковые светильники «шар» ✹ кухонное оборудование ✹ 3D-проектирование ✹ авторский надзор ✹</div>
+        </div>
+
+        <!-- контакты внизу -->
+        <section>
+            <h2>контактные данные</h2>
+            <div class="contact-grid">
+                <div class="contact-item"><span class="small">телефон</span> +7 (996) 135-7692</div>
+                <div class="contact-item"><span class="small">email</span> petroffi9@yandex.ru</div>
+                <div class="contact-item"><span class="small">telegram</span> @igorpetrov94</div>
+                <div class="contact-item"><span class="small">город / переезд</span> Тверь / готов к командировкам</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div>© Петров Игорь Юрьевич, инженер-конструктор · 2025</div>
+        <div><a href="#">резюме pdf</a></div>
+    </footer>
+
+    <script>
+        (function() {
+            // динамический год
+            const footerDiv = document.querySelector('footer div:first-child');
+            if (footerDiv) footerDiv.innerText = `© Петров Игорь Юрьевич, инженер-конструктор · ${new Date().getFullYear()}`;
+        })();
+    </script>
+</body>
+</html>
